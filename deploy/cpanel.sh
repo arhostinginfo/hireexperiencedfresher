@@ -25,6 +25,10 @@ fi
 export COMPOSER_HOME="${COMPOSER_HOME:-$HOME/.composer}"
 "$PHP" -v | head -1
 
+# cPanel clones into a 0700 folder; let the web server pass through to public/ without listing files
+chmod 711 .. .
+chmod 755 public
+
 if [ ! -f .env ]; then
     cp .env.production.example .env
     chmod 600 .env
