@@ -1,0 +1,10 @@
+User-agent: *
+Disallow: /candidate/
+Disallow: /company/
+Disallow: /admin/
+Disallow: /account/
+Disallow: /documents/
+Allow: /candidate/register
+Allow: /company/register
+
+Sitemap: /sitemap.xml
