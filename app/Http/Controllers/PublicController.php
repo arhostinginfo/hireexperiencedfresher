@@ -154,6 +154,9 @@ class PublicController extends Controller
             'companies' => Company::approved()->get(['slug', 'updated_at']),
         ])->render();
 
+        // Added here because servers with short_open_tag on read "<?xml" in a Blade view as PHP code
+        $content = '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . $content;
+
         return response($content, 200, ['Content-Type' => 'application/xml']);
     }
 }

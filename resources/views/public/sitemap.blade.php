@@ -1,4 +1,3 @@
-{!! '<?xml version="1.0" encoding="UTF-8"?>' !!}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 @foreach(['home', 'jobs.index', 'jobs.fresher', 'jobs.experienced', 'companies.index', 'about', 'contact', 'candidate.register', 'company.register'] as $r)
     <url><loc>{{ route($r) }}</loc><changefreq>daily</changefreq></url>
