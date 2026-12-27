@@ -16,6 +16,11 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        // The fallback login below is public, so it must never be created on a live site
+        if (app()->isProduction() && (! env('ADMIN_EMAIL') || ! env('ADMIN_PASSWORD'))) {
+            throw new \RuntimeException('Set ADMIN_EMAIL and ADMIN_PASSWORD in .env before seeding production.');
+        }
+
         // Manufacturing industry classification (section 5)
         $industries = [
             'Automobile & Auto Components',
