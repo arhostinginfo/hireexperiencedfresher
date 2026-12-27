@@ -11,7 +11,17 @@ date
 PHP=/opt/cpanel/ea-php83/root/usr/bin/php
 [ -x "$PHP" ] || PHP=$(command -v php)
 COMPOSER_BIN=/opt/cpanel/composer/bin/composer
-[ -f "$COMPOSER_BIN" ] || COMPOSER_BIN=$(command -v composer)
+if [ ! -f "$COMPOSER_BIN" ]; then
+    # Not installed on this server: keep an official, checksum-verified copy with this site
+    COMPOSER_BIN="$PWD/storage/app/private/composer.phar"
+    if [ ! -f "$COMPOSER_BIN" ]; then
+        URL=https://getcomposer.org/download/latest-2.x/composer.phar
+        curl -fsSL "$URL" -o "$COMPOSER_BIN.tmp"
+        SUM=$(curl -fsSL "$URL.sha256sum" | cut -d' ' -f1)
+        echo "$SUM  $COMPOSER_BIN.tmp" | sha256sum -c -
+        mv "$COMPOSER_BIN.tmp" "$COMPOSER_BIN"
+    fi
+fi
 export COMPOSER_HOME="${COMPOSER_HOME:-$HOME/.composer}"
 "$PHP" -v | head -1
 
