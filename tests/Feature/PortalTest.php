@@ -137,4 +137,15 @@ class PortalTest extends TestCase
         $this->assertSame('shortlisted', $app->fresh()->status);
         Notification::assertSentTo($candidate->user, \App\Notifications\ApplicationStatusChanged::class);
     }
+
+    public function test_structured_data_and_sitemap_are_valid(): void
+    {
+        $job = \App\Models\JobRequirement::firstOrFail();
+
+        foreach ([route('home'), route('jobs.show', $job)] as $url) {
+            preg_match('/<script type="application\/ld\+json">(.*?)<\/script>/s', $this->get($url)->assertOk()->getContent(), $m);
+            $this->assertSame('https://schema.org', json_decode(trim($m[1] ?? ''), true)['@context'] ?? null, $url);
+        }
+        $this->assertNotFalse(simplexml_load_string($this->get('/sitemap.xml')->assertOk()->getContent()));
+    }
 }

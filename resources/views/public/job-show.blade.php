@@ -6,7 +6,7 @@
 @push('meta')
 <script type="application/ld+json">
 {!! json_encode(array_filter([
-    '@context' => 'https://schema.org',
+    '@@context' => 'https://schema.org',
     '@type' => 'JobPosting',
     'title' => $job->job_title,
     'description' => nl2br(e($job->job_description)),

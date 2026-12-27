@@ -330,7 +330,7 @@
 
 @push('meta')
 <script type="application/ld+json">
-{!! json_encode(['@context' => 'https://schema.org', '@type' => 'WebSite', 'name' => 'ExperiencedFreshers.com', 'url' => url('/'),
+{!! json_encode(['@@context' => 'https://schema.org', '@type' => 'WebSite', 'name' => 'ExperiencedFreshers.com', 'url' => url('/'),
     'potentialAction' => ['@type' => 'SearchAction', 'target' => route('jobs.index') . '?designation={search_term_string}', 'query-input' => 'required name=search_term_string']], JSON_UNESCAPED_SLASHES) !!}
 </script>
 @endpush
